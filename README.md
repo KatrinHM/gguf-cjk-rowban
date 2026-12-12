@@ -67,7 +67,7 @@ Broad ban numbers measured here (langleak 0.4.0, quick tier, 15 languages, 90 an
 
 ## Caveats
 
-- **Vocabulary mapping is lossy.** A byte-level BPE vocab stores raw bytes through a single-byte view. `make_banned_ids.py --tokenizer-json` uses the exact HF byte decoder; its `--gguf` path recovers bytes heuristically (`cp<0x100` identity, `cp>=0x100` → `cp-0x80`) and matches our shipped list at about 79% of ids. `data/banned_ids.txt` is the tested artifact; check `--compare` before trusting a regenerated list.
+- **Vocabulary mapping is lossy.** A byte-level BPE vocab stores raw bytes through a single-byte view. `make_banned_ids.py --tokenizer-json` uses the exact HF byte decoder; its `--gguf` path recovers bytes heuristically (`cp<0x100` identity, `cp>=0x100` → `cp-0x80`) and reproduces 58115 of our 59088 shipped ids (98.3%): 973 tokens cannot be classified from the GGUF alone and 50 extra fullwidth/punctuation ids come in. `data/banned_ids.txt` is the tested artifact; check `--compare` before trusting a regenerated list, or use the original `tokenizer.json`.
 - **Quantization dependence.** The edit is at the packed row stride — if you switch the GGUF (Q4_K_XL, IQ3, different imatrix), re-apply. Do not carry a `meta.json` across files: the byte offsets move.
 - **Determinism.** Two of 12 Russian/Ukrainian answers were not byte-identical across server restarts with an MoE model, likely expert-cache state. Rebaseline before blaming the edit.
 - **The donor must be unused.** Row 248077 is the first row past the tokenizer's 248077 tokens (`[PAD248077]`, token_type 5). If your vocab genuinely has a token there, pick another unused id and pass `--donor`.
