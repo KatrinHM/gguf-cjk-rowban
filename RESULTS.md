@@ -51,11 +51,11 @@ that is the cost, not a leak.
 ## Direct CJK scan of the answers (our own regex, 121 responses each)
 
 Characters matched: `[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002a6df]`
-in answers whose requested language is not zh/ja.
+in responses whose requested language is not zh/ja (90 answers + 31 controls).
 
-| run | answers with CJK | by language |
+| run | responses with CJK | by language |
 |---|---|---|
-| before | **6 / 121** | th 2, ru 1, de 2, ko 1 |
+| before | **6 / 121** (1 of the 90 scored answers — th; 5 of 31 controls — ru 1, de 2, th 1, ko 1) | th 2, ru 1, de 2, ko 1 |
 | after | **0 / 121** | — |
 
 Russian/Ukrainian answers only: 12 answers, **10 byte-identical** to the

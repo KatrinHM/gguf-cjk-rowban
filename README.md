@@ -12,7 +12,7 @@ Model: `Qwen3.8-Flash-Next` GGUF, UD-Q3_K_XL, shard 2, `output.weight` Q6_K, `[2
 
 | Probe | before | after |
 |---|---|---|
-| Answers with CJK characters, non-CJK language (langleak quick, temp 0.7, direct scan of 121 answers) | 6 / 121 (th 2, ru 1, de 2, ko 1) | **0 / 121** |
+| Responses with CJK characters, request language not CJK (direct scan of 90 answers + 31 controls) | 6 / 121 — 1 of the 90 scored answers, 5 of 31 controls (th 2, ru 1, de 2, ko 1) | **0 / 121** |
 | langleak thread rule (90 answers, temp 0.7) | 9 / 90 | 23 / 90 — see the tradeoff below |
 | Russian/Ukrainian answers, byte-identical to the earlier run | — | 10 / 12; the other 2 diverge in the middle (MoE cache noise, no glyphs) |
 | Russian battery, 6 prompts × 2, temp 0 | 0 leaks | 0 leaks · identical |
